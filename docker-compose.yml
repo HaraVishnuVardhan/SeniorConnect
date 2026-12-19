@@ -1,0 +1,26 @@
+services:
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: seniorconnect
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build: .
+    depends_on:
+      - mongodb
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: mongodb://mongodb:27017/seniorconnect
+      # This fallback is intentionally for local development only. Set JWT_SECRET
+      # in a local .env file or your deployment's secret manager before production.
+      JWT_SECRET: ${JWT_SECRET:-local-development-only-change-before-production}
+      CLIENT_ORIGIN: http://localhost:5000
+    ports:
+      - "5000:5000"
+
+volumes:
+  mongo_data:

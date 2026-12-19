@@ -1,0 +1,22 @@
+# Dependency trees are installed in the image.
+node_modules/
+**/node_modules/
+
+# Never copy local credentials or runtime data into a build context.
+.env
+.env.*
+!*.env.example
+**/.env
+**/.env.*
+!**/.env.example
+server/uploads/
+
+# Rebuild generated files inside Docker.
+client/dist/
+coverage/
+*.log
+
+# Keep source-control and local scratch material out of the image.
+.git/
+work/
+outputs/
