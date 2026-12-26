@@ -1,13 +1,5 @@
-require("dotenv").config();
+const mongoose = require("mongoose");
 
-const { Pool } = require("pg");
-
-const pool = new Pool({
-    user: process.env.DB_USER,
-    host: process.env.DB_HOST,
-    database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT,
-});
-
-module.exports = pool;
+// The MongoDB connection is opened by server.mern.js. This export keeps older
+// local imports from failing while the application completes its MERN migration.
+module.exports = mongoose.connection;
